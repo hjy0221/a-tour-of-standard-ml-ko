@@ -15,6 +15,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: SOSML/SOSML
+          ref: ed9509ee7e873fc2427ff0ef51c2c346b9fa032f
+          path: .sosml-source
+          persist-credentials: false
+      - name: Prepare SOSML and corresponding source
+        run: bash bin/prepare-sosml.sh
+      - name: Validate browser interpreter examples
+        run: node bin/verify-browser.cjs
       - name: Install Hakyll and SML/NJ
         run: |
           sudo apt-get update

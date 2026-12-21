@@ -13,7 +13,7 @@ section: 1
 - [SML/NJ 라이브러리](https://www.smlnj.org/doc/smlnj-lib/)
 - [Concurrent ML](http://cml.cs.uchicago.edu/pages/refman.html)
 
-번역판 참고: 원문의 실험적 실행 서버에 코드를 전송하므로 비밀 정보는 입력하지 마세요. 서버의 현재 작동 여부는 확인되지 않았습니다. 실행에 실패하면 로컬 SML/NJ를 이용하세요. 문제는 [이슈 트래커](https://github.com/hjy0221/a-tour-of-standard-ml-ko/issues)에 알려 주세요.
+번역판 참고: 한국어판에서는 원문의 외부 서버 대신 브라우저에서 SOSML을 직접 실행합니다. 코드가 실행 서버로 전송되지 않으며, 5초 후 자동 중단됩니다. SML/NJ 전용 라이브러리 및 Concurrent ML은 지원하지 않으므로 해당 예제는 로컬에서 실행하세요. SOSML의 일부 표준 라이브러리와 펑터에도 제한이 있습니다. 문제는 [이슈 트래커](https://github.com/hjy0221/a-tour-of-standard-ml-ko/issues)에 알려 주세요.
 
 ### 로컬에서 예제를 실행하기 위한 준비
 

@@ -5,6 +5,8 @@ index: 3
 section: 0
 ---
 
+한국어판 브라우저 실행기(SOSML)는 Concurrent ML을 지원하지 않습니다. 이 장은 로컬 SML/NJ에서 실습하세요.
+
 이 장의 모든 예제는 CML 라이브러리를 불러와 열어 둔 상태를 가정합니다.
 
 ```sml

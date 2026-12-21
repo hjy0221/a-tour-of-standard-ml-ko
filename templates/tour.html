@@ -7,12 +7,15 @@ $if(examplef)$
   <h2>실습 예제</h2>
   <p><a href="/$examplef$">$examplef$</a></p>
   <label for="codebox">SML 코드</label>
-  <textarea id="codebox" rows="24" spellcheck="false">$code$</textarea>
-  <p>실험적 실행 기능입니다. 실행하면 코드가 원문의 외부 서버(smltour.net)로 전송됩니다. 비밀 정보는 입력하지 마세요.</p>
+  <textarea id="codebox" data-example="$examplef$" rows="24" spellcheck="false">$code$</textarea>
+  <p>SOSML로 브라우저에서 실행합니다. 코드는 실행 서버로 전송되지 않으며, 실행할 때마다 새 환경을 사용합니다.</p>
   $if(code)$<button id="run-code" type="button">실행</button>$endif$
+  <button id="stop-code" type="button" disabled>중단</button>
   <button id="copy-code" type="button">코드 복사</button>
   <a href="https://sosml.org/" target="_blank" rel="noopener noreferrer">SOSML에서 실습</a>
-  <p>Concurrent ML 및 SML/NJ 전용 라이브러리 예제는 로컬 SML/NJ가 필요할 수 있습니다. 무한 반복 예제도 주의하세요.</p>
+  <p>SOSML은 Standard ML의 일부 라이브러리와 Concurrent ML을 지원하지 않습니다. 실행은 5초 후 자동 중단됩니다.</p>
+  <p id="runner-status" aria-live="polite"></p>
+  <p><a href="/etc/sosml-license.txt">SOSML GPL-3.0 라이선스</a> · <a href="/etc/sosml-source.tar.gz">실행기 대응 소스 다운로드</a></p>
   <pre id="coderan" aria-live="polite"></pre>
 </section>
 $endif$

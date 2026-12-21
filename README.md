@@ -58,7 +58,7 @@ Alex Alegre의 [A Tour of Standard ML](https://github.com/Saityi/a-tour-of-stand
 
 [SML/NJ](https://www.smlnj.org/)를 설치하고 저장소 루트에서 `sml`을 실행한 다음 예를 들어 `use "examples/recursion.sml";`을 입력합니다. Concurrent ML 및 Random 모듈 예제는 해당 라이브러리를 불러와야 합니다. 환경 설정과 3장 첫 절을 참고하세요.
 
-브라우저에서는 예제 복사 후 [SOSML](https://sosml.org/)을 이용할 수 있습니다. 원문의 실험적 실행 API는 원본 출처만 허용하는 CORS 응답을 반환하므로 한국어판에서 정상 실행이 보장되지 않습니다. 무한 반복 예제는 로컬에서만 실행하고 중단 방법을 확인하세요.
+웹 교재의 실행 버튼은 SOSML 1.6.11을 브라우저 Worker에서 실행합니다. 코드가 실행 서버로 전송되지 않고, 매 실행마다 환경이 초기화되며 5초 후 자동 중단됩니다. 중단 버튼으로도 멈출 수 있습니다. Concurrent ML 예제는 로컬 SML/NJ가 필요합니다. 모듈 예제는 브라우저에서만 `Random.rand ()`로 조정합니다. SOSML의 펑터는 실험적이고 `withtype`, 일부 Basis Library 및 `use`/`CM.make`는 지원되지 않습니다.
 
 ## 번역 및 기여
 
@@ -66,4 +66,4 @@ Alex Alegre의 [A Tour of Standard ML](https://github.com/Saityi/a-tour-of-stand
 
 ## 저작권
 
-원저자 Alex Alegre (2019). 원문 및 예제는 [MIT 라이선스](LICENSE)에 따라 배포됩니다. 원본 저작권과 라이선스 고지를 유지합니다. 이 저장소는 독립 한국어 번역판이며 원저자의 공식 번역이 아닙니다. 외부 서비스와 의존성은 각자의 조건에 따릅니다. [제3자 고지 및 검증 범위](THIRD_PARTY.md)를 참고하세요.
+원저자 Alex Alegre (2019). 원문 및 예제는 [MIT 라이선스](LICENSE)에 따라 배포됩니다. 원본 저작권과 라이선스 고지를 유지합니다. 이 저장소는 독립 한국어 번역판이며 원저자의 공식 번역이 아닙니다. 브라우저 SOSML 실행기는 GPL-3.0으로 별도 제공하며, 교재는 기존 MIT를 유지합니다. [제3자 고지 및 검증 범위](THIRD_PARTY.md)를 참고하세요.

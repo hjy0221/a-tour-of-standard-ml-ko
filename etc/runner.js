@@ -9,26 +9,49 @@ document.addEventListener("keydown", (event) => {
 const codebox = document.getElementById("codebox");
 const output = document.getElementById("coderan");
 const run = document.getElementById("run-code");
-if (run) run.addEventListener("click", async () => {
-  if (!window.confirm("코드를 외부 실행 서버(smltour.net)에 전송할까요?")) return;
-  run.disabled = true;
-  output.textContent = "실행 중…";
-  const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), 10000);
-  try {
-    const response = await fetch("https://smltour.net/cgi-bin/sml.sh", {
-      method: "POST", headers: {"Content-Type": "text/plain"},
-      body: codebox.value, signal: abort.signal, credentials: "omit"
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    output.textContent = await response.text();
-  } catch (error) {
-    output.textContent = "외부 실행 서버에 연결하지 못했습니다. 복사한 코드를 SOSML 또는 로컬 SML/NJ에서 실행하세요. (" + error.message + ")";
-  } finally {
-    clearTimeout(timer);
-    run.disabled = false;
+const status = document.getElementById("runner-status");
+const stop = document.getElementById("stop-code");
+const script = document.currentScript;
+const workerUrl = new URL("sml-worker.js", script.src);
+let worker = null;
+let timer = null;
+function finish(message) {
+  if (worker) worker.terminate();
+  worker = null;
+  clearTimeout(timer);
+  output.textContent = message;
+  run.disabled = false;
+  stop.disabled = true;
+}
+if (run) {
+  const example = codebox.dataset.example;
+  if (example === "examples/modules.sml") {
+    codebox.value = codebox.value.replace("R.rand (0, 0)", "R.rand ()");
+    status.textContent = "브라우저용 예제: SOSML의 Random.rand ()를 사용합니다. 다운로드 파일은 원문과 같은 SML/NJ용 코드입니다.";
   }
-});
+  const cmlExamples = ["spawn", "chan", "select", "mailboxes", "ivars", "mvars"];
+  if (cmlExamples.some(name => example === "examples/" + name + ".sml")) {
+    run.disabled = true;
+    status.textContent = "이 예제는 Concurrent ML 전용입니다. 코드를 복사하거나 다운로드하여 로컬 SML/NJ에서 실행하세요.";
+  } else {
+    run.addEventListener("click", () => {
+      if (worker) return;
+      run.disabled = true;
+      stop.disabled = false;
+      output.textContent = "실행 중…";
+      try {
+        worker = new Worker(workerUrl);
+        worker.onmessage = ({data}) => finish(data.text);
+        worker.onerror = () => finish("SOSML 실행기를 불러오지 못했습니다. 페이지를 새로 고치거나 로컬 SML/NJ를 이용하세요.");
+        timer = setTimeout(() => finish("실행 시간이 5초를 초과하여 중단했습니다."), 5000);
+        worker.postMessage(codebox.value);
+      } catch (error) {
+        finish("실행 오류: " + error.message);
+      }
+    });
+    stop.addEventListener("click", () => { if (worker) finish("실행을 중단했습니다."); });
+  }
+}
 const copy = document.getElementById("copy-code");
 if (copy) copy.addEventListener("click", async () => {
   try {
