@@ -1,0 +1,43 @@
+name: Build and deploy Korean SML tour
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hakyll and SML/NJ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghc libghc-hakyll-dev smlnj libcml-smlnj libcmlutil-smlnj libsmlnj-smlnj
+      - name: Build site
+        run: |
+          ghc -Wall -package hakyll site.hs -o /tmp/sml-site
+          /tmp/sml-site build
+          /tmp/sml-site check
+          test "$(find _site/tour -name '*.html' | wc -l)" -eq 32
+      - name: Validate SML examples
+        run: python3 bin/verify-examples.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title$ | Standard ML 입문</title>
+  <link rel="stylesheet" href="/css/default.css">
+  <script defer src="/etc/runner.js"></script>
+</head>
+<body>
+  <nav class="topnav" aria-label="교재 탐색">
+    <div class="logo"><a href="/">λ Standard ML 입문</a></div>
+    $if(previousPageUrl)$<div><a href="$previousPageUrl$" id="prevpage" aria-label="이전 절">↤ 이전</a></div>$endif$
+    <details class="toc-dropdown">
+      <summary class="toc-btn">목차</summary>
+      $partial("templates/tour-index.html")$
+    </details>
+    $if(nextPageUrl)$<div><a href="$nextPageUrl$" id="nextpage" aria-label="다음 절">다음 ↦</a></div>$endif$
+  </nav>
+  <main class="row">$body$</main>
+  <footer>
+    원저자 Alex Alegre · <a href="https://github.com/Saityi/a-tour-of-standard-ml">영어 원문</a> · <a href="https://github.com/hjy0221/a-tour-of-standard-ml-ko/blob/main/LICENSE">MIT 라이선스</a>
+    · <a href="https://github.com/hjy0221/a-tour-of-standard-ml-ko">한국어 번역 저장소</a>
+  </footer>
+</body>
+</html>
