@@ -18,7 +18,7 @@ section: 1
 ### 로컬에서 예제를 실행하기 위한 준비
 
 - [Standard ML of New Jersey 설치](https://www.smlnj.org/)
-  - SML/NJ는 이 교재의 예제에서 사용하는 대화형 컴파일 관리자와 REPL을 제공합니다.
+  - SML/NJ는 이 교재의 예제에서 사용하는 대화형 컴파일 관리자(Compilation Manager, CM)와 대화형 실행 환경(REPL, Read–Eval–Print Loop)을 제공합니다.
   - 표준 라이브러리인 SML Basis Library의 구현도 함께 설치됩니다.
 - 자신의 시스템에 맞게 SML/NJ를 PATH에 추가합니다.
 - [저장소](https://github.com/hjy0221/a-tour-of-standard-ml-ko/)를 복제하고 예제로 학습을 시작합니다.

@@ -5,9 +5,9 @@ index: 1
 section: 10
 ---
 
-`type` 키워드로 타입 별칭을 정의할 수 있습니다.
+`type` 키워드로 타입 별칭(type alias)을 정의할 수 있습니다.
 
-`datatype` 키워드로 새로운 데이터 타입을 선언할 수 있습니다.
+`datatype` 키워드로 새로운 데이터 타입(datatype)을 선언할 수 있습니다.
 
 `major_arcana_card`는 이름과 숫자의 쌍인 타입 `major_arcana_card`를 선언합니다.
 
