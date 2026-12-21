@@ -13,8 +13,8 @@ key i = do
     (Just x, Just y) -> pure (x, y)
     _ -> fail ("Invalid chapter metadata: " ++ show i)
 
-escapeHtml :: String -> String
-escapeHtml = concatMap $ \c -> case c of
+escapeExampleHtml :: String -> String
+escapeExampleHtml = concatMap $ \c -> case c of
   '&' -> "&amp;"
   '<' -> "&lt;"
   '>' -> "&gt;"
@@ -54,7 +54,7 @@ main = hakyll $ do
       exercise <- if exampleId `elem` exampleIds
         then do
           code <- loadBody exampleId
-          pure (constField "code" (escapeHtml code) <> constField "examplef" examplePath)
+          pure (constField "code" (escapeExampleHtml code) <> constField "examplef" examplePath)
         else pure mempty
       let ctx = exercise <> navigation <> listField "pages" pageContext (pure pages) <> defaultContext
       pandocCompiler >>= loadAndApplyTemplate "templates/tour.html" ctx
