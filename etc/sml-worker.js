@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // SOSML integration; engine copyright belongs to the SOSML Developers.
 "use strict";
-importScripts("interpreter.min.js");
+importScripts("interpreter.min.js?v=1.6.11");
 self.onmessage = ({data: code}) => {
   try {
     const initial = Interpreter.getFirstState();

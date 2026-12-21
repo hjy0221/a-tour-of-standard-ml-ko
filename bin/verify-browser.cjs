@@ -8,7 +8,7 @@ const interpreter = require(path.join(root, "etc/interpreter.min.js"));
 let response;
 const context = vm.createContext({
   self: { postMessage: result => { response = result; } },
-  importScripts: name => { assert.equal(name, "interpreter.min.js"); },
+  importScripts: name => { assert.equal(name, "interpreter.min.js?v=1.6.11"); },
   Interpreter: interpreter
 });
 vm.runInContext(fs.readFileSync(path.join(root, "etc/sml-worker.js"), "utf8"), context);
